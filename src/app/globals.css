@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   IH RMS Kiosk — design tokens
+   Source: style guide (RGB).pdf — Poppins, #9747FF, #1F1F1F, #8F8F8F
+   --------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand */
+  --color-accent: #9747ff;
+  --color-accent-soft: #b07bff;
+  --color-accent-deep: #6a2dcc;
+
+  /* Surface / ink — kiosk runs dark by default */
+  --color-ink: #1f1f1f;
+  --color-ink-strong: #0c0c0c;
+  --color-ink-2: #2a2a2a;
+  --color-ink-3: #3a3a3a;
+
+  --color-paper: #ffffff;
+  --color-paper-2: #f6f6f7;
+
+  /* Neutrals (style guide grays) */
+  --color-neutral-100: #8f8f8f;
+  --color-neutral-50: rgb(143 143 143 / 0.5);
+  --color-neutral-10: rgb(143 143 143 / 0.1);
+
+  /* Type scale (style guide) */
+  --text-display: 96px;
+  --text-h1: 48px;
+  --text-h2: 36px;
+  --text-h3: 32px;
+  --text-h4: 24px;
+  --text-body-lg: 20px;
+  --text-body: 16px;
+  --text-body-sm: 14px;
+  --text-caption: 12px;
+
+  /* Radii — soft, gallery-like */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 48px;
+}
+
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+html,
+body {
+  height: 100%;
+  background: var(--color-ink-strong);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Kiosk hygiene: kill native UI noise that doesn't belong on a touch screen */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* Subtle scrollbars when they appear (Local View scroll inside a panel, etc.) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-50);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------
+   Utility helpers (small set; rest comes from Tailwind)
+   --------------------------------------------------------------- */
+@utility glass {
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(12px);
+}
+
+@utility glass-strong {
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.10);
+  backdrop-filter: blur(20px);
+}
+
+@utility accent-glow {
+  box-shadow:
+    0 0 0 1px rgb(151 71 255 / 0.35),
+    0 18px 60px -10px rgb(151 71 255 / 0.45);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.55; }
+  70% { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes press-glow {
+  0%, 100% { box-shadow: 0 18px 40px -16px rgba(120, 30, 220, 0.55); }
+  50%      { box-shadow: 0 22px 50px -12px rgba(120, 30, 220, 0.75); }
+}
+
+@keyframes float-orb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(40px, -28px, 0) scale(1.08); }
+}
+
+@keyframes float-orb-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(-32px, 24px, 0) scale(0.94); }
+}
+
+@keyframes card-sheen {
+  0%   { transform: translateX(-120%) skewX(-12deg); opacity: 0; }
+  10%  { opacity: 0.55; }
+  60%  { opacity: 0.55; }
+  100% { transform: translateX(220%) skewX(-12deg); opacity: 0; }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Used for carousel transitions — same as slide-in-left but mirrored.
+   "from-left" means the new content enters by sliding in from the left edge. */
+@keyframes slide-in-from-left {
+  from {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drawer-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
